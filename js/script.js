@@ -1,18 +1,18 @@
 // --- ПЛЕЙЛИСТ ---
 // ВАЖНО: Названия файлов здесь должны ТОЧНО совпадать с названиями в папке audio на GitHub!
 const playlist = [
-    { name: "AT DOOM'S GATE", url: "audio/At Doom's Gate.mp3" },
-    { name: "BFG DIVISION", url: "audio/Bfg Division.mp3" },
-    { name: "DARK HALLS", url: "audio/Dark Halls.mp3" },
-    { name: "DOOM THEME", url: "audio/Doom theme.mp3" },
+    { name: "AT DOOM'S GATE", url: "audio/At_Dooms_Gate.mp3" },
+    { name: "BFG DIVISION", url: "audio/Bfg_Division.mp3" },
+    { name: "DARK HALLS", url: "audio/Dark_Halls.mp3" },
+    { name: "DOOM THEME", url: "audio/Doom_theme.mp3" },
     { name: "HELL WALKER", url: "audio/Hellwalker.mp3" },
-    { name: "KITCHEN ACE", url: "audio/Kitchen Ace.mp3" },
-    { name: "METAL HELL", url: "audio/Metal Hell.mp3" },
-    { name: "RIP & TEAR", url: "audio/Rip & Tear.mp3" },
-    { name: "SUPER GORE NEST", url: "audio/Super Gore Nest.mp3" },
+    { name: "KITCHEN ACE", url: "audio/Kitchen_Ace.mp3" },
+    { name: "METAL HELL", url: "audio/Metal_Hell.mp3" },
+    { name: "RIP & TEAR", url: "audio/Rip_and_Tear.mp3" },
+    { name: "SUPER GORE NEST", url: "audio/Super_Gore_Nest.mp3" },
     { name: "SUSPENSE", url: "audio/Suspense.mp3" },
-    { name: "THE DOOM HUNTER", url: "audio/The DOOM Hunter.mp3" },
-    { name: "THE ONLY THING THEY FEAR IS YOU", url: "audio/The Only Thing They Fear is You.mp3" },
+    { name: "THE DOOM HUNTER", url: "audio/The_DOOM_Hunter.mp3" },
+    { name: "THE ONLY THING THEY FEAR IS YOU", url: "audio/The_Only_Thing_They_Fear_is_You.mp3" },
 ];
 
 let currentTrackIndex = 0;
