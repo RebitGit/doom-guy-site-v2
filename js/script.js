@@ -26,14 +26,17 @@ const totalTimeEl = document.getElementById('totalTime');
 const volumeSlider = document.getElementById('volumeSlider');
 const musicIcon = document.getElementById('musicIcon');
 
-// --- ИНИЦИАЛИЗАЦИЯ ---
+// --- ИНИЦИАЛИЗАЦИЯ ПРИ ЗАГРУЗКЕ СТРАНИЦЫ ---
 document.addEventListener('DOMContentLoaded', () => {
     const menu = document.getElementById('playlistMenu');
+    
+    // Создаем список треков в меню
     if (menu) {
         playlist.forEach((track, index) => {
             const item = document.createElement('div');
             item.className = 'playlist-item';
             if (index === currentTrackIndex) item.classList.add('active-track');
+            
             item.innerHTML = `<span>${track.name}</span>`;
             item.onclick = (e) => {
                 e.stopPropagation();
@@ -42,18 +45,27 @@ document.addEventListener('DOMContentLoaded', () => {
             menu.appendChild(item);
         });
     }
+
     updateTrackName();
-    if (volumeSlider) audio.volume = volumeSlider.value;
+    
+    // Устанавливаем начальную громкость
+    if (volumeSlider) {
+        audio.volume = volumeSlider.value;
+    }
 });
 
 // --- ФУНКЦИИ ПЛЕЕРА ---
 function updateTrackName() {
     const trackNameEl = document.getElementById('trackName');
     if (trackNameEl) trackNameEl.innerText = playlist[currentTrackIndex].name;
+    
     const items = document.querySelectorAll('.playlist-item');
     items.forEach((item, index) => {
-        if (index === currentTrackIndex) item.classList.add('active-track');
-        else item.classList.remove('active-track');
+        if (index === currentTrackIndex) {
+            item.classList.add('active-track');
+        } else {
+            item.classList.remove('active-track');
+        }
     });
 }
 
@@ -61,17 +73,19 @@ function playTrack(index) {
     currentTrackIndex = index;
     audio.src = playlist[currentTrackIndex].url;
     
+    // Сброс таймера при смене трека
     if(currentTimeEl) currentTimeEl.innerText = "00:00";
     if(seekSlider) seekSlider.value = 0;
     if(totalTimeEl) totalTimeEl.innerText = "00:00";
     
     updateTrackName();
     
+    // Включаем трек
     audio.play().then(() => {
         isPlaying = true;
         if(musicIcon) musicIcon.innerText = "❚❚";
     }).catch(e => {
-        console.log("Браузер заблокировал автовоспроизведение. Ждем клика.");
+        console.log("Браузер заблокировал. Ждем клика.");
         isPlaying = false;
         if(musicIcon) musicIcon.innerText = "▶";
     });
@@ -80,6 +94,7 @@ function playTrack(index) {
     if (menu) menu.classList.remove('active');
 }
 
+// Автопереход к следующему треку
 audio.addEventListener('ended', () => {
     let nextIndex = (currentTrackIndex + 1) % playlist.length;
     playTrack(nextIndex);
@@ -87,16 +102,26 @@ audio.addEventListener('ended', () => {
 
 function togglePlay() {
     const icon = document.getElementById('musicIcon');
-    if (!isPlaying) {
-        audio.play().then(() => {
-            isPlaying = true;
-            if(icon) icon.innerText = "❚❚";
-        }).catch(e => {
-            // Если браузер заблокировал, принудительно ставим паузу, чтобы кнопка работала
-            console.log("Нажмите еще раз для включения звука.");
-            isPlaying = true; 
-            if(icon) icon.innerText = "❚❚";
-        });
+    
+    // Если трек не выбран, выбираем первый по умолчанию
+    if (!audio.src) {
+        audio.src = playlist[currentTrackIndex].url;
+    }
+
+    if (audio.paused) {
+        const playPromise = audio.play();
+        
+        if (playPromise !== undefined) {
+            playPromise.then(() => {
+                isPlaying = true;
+                if(icon) icon.innerText = "❚❚";
+            }).catch(error => {
+                console.log("Нажмите еще раз для включения звука.");
+                // Принудительно меняем иконку, чтобы кнопка казалась рабочей
+                isPlaying = true;
+                if(icon) icon.innerText = "❚❚";
+            });
+        }
     } else {
         audio.pause();
         isPlaying = false;
@@ -110,6 +135,7 @@ function toggleMusicMenu(event) {
     if (menu) menu.classList.toggle('active');
 }
 
+// Закрытие меню при клике вне его области
 document.addEventListener('click', (e) => {
     const menu = document.getElementById('playlistMenu');
     const wrapper = document.querySelector('.playlist-wrapper');
@@ -118,13 +144,14 @@ document.addEventListener('click', (e) => {
     }
 });
 
-// --- ГРОМКОСТЬ И ВРЕМЯ ---
+// --- ЛОГИКА ГРОМКОСТИ ---
 if (volumeSlider) {
     volumeSlider.addEventListener('input', function() {
         audio.volume = this.value;
     });
 }
 
+// --- ЛОГИКА ПЕРЕМОТКИ И ТАЙМЕРА ---
 function formatTime(seconds) {
     if (isNaN(seconds)) return "00:00";
     const min = Math.floor(seconds / 60);
@@ -132,25 +159,33 @@ function formatTime(seconds) {
     return `${min.toString().padStart(2, '0')}:${sec.toString().padStart(2, '0')}`;
 }
 
+// Загружаем длительность трека, как только браузер считает данные
 audio.addEventListener('loadedmetadata', function() {
     if (totalTimeEl) totalTimeEl.innerText = formatTime(audio.duration);
 });
 
 if (seekSlider) {
+    // Обновляем ползунок и текущее время во время игры
     audio.addEventListener('timeupdate', function() {
         if (!seekSlider.dragging) {
             const percent = (audio.currentTime / audio.duration) * 100;
-            if (!isNaN(percent)) seekSlider.value = percent;
+            if (!isNaN(percent)) {
+                seekSlider.value = percent;
+            }
         }
-        if (currentTimeEl) currentTimeEl.innerText = formatTime(audio.currentTime);
+        if (currentTimeEl) {
+            currentTimeEl.innerText = formatTime(audio.currentTime);
+        }
     });
 
+    // Перемотка мышкой
     seekSlider.addEventListener('mousedown', function() { seekSlider.dragging = true; });
     seekSlider.addEventListener('mouseup', function() {
         seekSlider.dragging = false;
         if (audio.duration) audio.currentTime = (seekSlider.value / 100) * audio.duration;
     });
     
+    // Перемотка на телефонах (тач)
     seekSlider.addEventListener('touchstart', function() { seekSlider.dragging = true; });
     seekSlider.addEventListener('touchend', function() {
         seekSlider.dragging = false;
@@ -174,7 +209,7 @@ function toggleSpeak() {
         btn.style.background = "#1a1a1a";
         btn.style.color = "var(--accent-red)";
     } else {
-        introSound.play().catch(e => console.log("Ошибка звука досье"));
+        introSound.play().catch(e => console.log("Ошибка воспроизведения звука досье"));
         isSpeaking = true;
         btn.innerHTML = "⏹ Остановить звук";
         btn.style.background = "var(--accent-red)";
@@ -224,13 +259,27 @@ if (form) {
         const status = document.getElementById('formStatus');
         
         document.querySelectorAll('.error-msg').forEach(el => el.innerText = '');
-        if (status) { status.className = ''; status.innerText = ''; }
+        if (status) {
+            status.className = '';
+            status.innerText = '';
+        }
 
         let isValid = true;
-        if (name === '') { document.getElementById('nameError').innerText = 'Введите имя'; isValid = false; }
-        if (email === '') { document.getElementById('emailError').innerText = 'Введите email'; isValid = false; }
-        else if (!/^\S+@\S+\.\S+$/.test(email)) { document.getElementById('emailError').innerText = 'Некорректный email'; isValid = false; }
-        if (message === '') { document.getElementById('messageError').innerText = 'Введите сообщение'; isValid = false; }
+        if (name === '') {
+            document.getElementById('nameError').innerText = 'Введите имя';
+            isValid = false;
+        }
+        if (email === '') {
+            document.getElementById('emailError').innerText = 'Введите email';
+            isValid = false;
+        } else if (!/^\S+@\S+\.\S+$/.test(email)) {
+            document.getElementById('emailError').innerText = 'Некорректный email';
+            isValid = false;
+        }
+        if (message === '') {
+            document.getElementById('messageError').innerText = 'Введите сообщение';
+            isValid = false;
+        }
 
         if (!isValid) return;
         if (status) status.innerText = 'Отправка...';
@@ -241,13 +290,22 @@ if (form) {
             headers: { 'Accept': 'application/json' }
         }).then(response => {
             if (response.ok) {
-                if (status) { status.innerText = 'Сообщение успешно отправлено!'; status.className = 'success'; }
+                if (status) {
+                    status.innerText = 'Сообщение успешно отправлено!';
+                    status.className = 'success';
+                }
                 form.reset();
             } else {
-                if (status) { status.innerText = 'Ошибка при отправке. Попробуйте позже.'; status.className = 'error'; }
+                if (status) {
+                    status.innerText = 'Ошибка при отправке. Попробуйте позже.';
+                    status.className = 'error';
+                }
             }
         }).catch(() => {
-            if (status) { status.innerText = 'Ошибка сети. Проверьте подключение.'; status.className = 'error'; }
+            if (status) {
+                status.innerText = 'Ошибка сети. Проверьте подключение.';
+                status.className = 'error';
+            }
         });
     });
 }
@@ -256,14 +314,20 @@ if (form) {
 function openWeaponModal(title, imgSrc, statsHTML) {
     const modal = document.getElementById('weaponModal');
     if (!modal) return;
+    
     const modalTitle = document.getElementById('weaponTitle');
     const modalImg = document.getElementById('weaponImg');
     const modalStats = document.getElementById('weaponStats');
+
     modalTitle.innerText = title;
+    
     if (imgSrc && imgSrc !== '') {
         modalImg.src = imgSrc;
         modalImg.style.display = 'block';
-    } else { modalImg.style.display = 'none'; }
+    } else {
+        modalImg.style.display = 'none';
+    }
+    
     modalStats.innerHTML = statsHTML;
     modal.classList.add('active');
 }
@@ -273,9 +337,15 @@ function closeWeaponModal() {
     if (modal) modal.classList.remove('active');
 }
 
+// Глобальные слушатели кликов вне модальных окон
 window.addEventListener('click', function(event) {
     const demonModal = document.getElementById('demonModal');
     const weaponModal = document.getElementById('weaponModal');
-    if (event.target === demonModal) closeModal();
-    if (event.target === weaponModal) closeWeaponModal();
+    
+    if (event.target === demonModal) {
+        closeModal();
+    }
+    if (event.target === weaponModal) {
+        closeWeaponModal();
+    }
 });
