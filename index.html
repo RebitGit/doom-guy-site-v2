@@ -22,7 +22,6 @@
                             <input type="range" id="volumeSlider" min="0" max="1" step="0.05" value="0.5">
                         </div>
                         <div class="divider"></div>
-                        <div class="control-group">
                         <div class="control-group time-display-group">
                             <span id="currentTime" class="time-text">00:00</span>
                             <input type="range" id="seekSlider" min="0" max="100" value="0" step="0.1">
@@ -221,7 +220,7 @@
         </div>
     </section>
 
-    <!-- БЕСТИАРИЙ (Добавлены onclick для модалок) -->
+    <!-- БЕСТИАРИЙ -->
     <section id="demons" class="section">
         <div class="section-header">
             <div>
@@ -406,7 +405,7 @@
         onclick="openWeaponModal(
     'СУПЕРДРОБОВИК', 
     'img/supershotgan.webp', 
-    'Основная информация:<br>Тип оружия: Дробовик<br>Стиль стрельбы: Обрез<brОтображение количества патронов: Нет<br>Темп стрельбы: Низкий<br>Урон: 960-1920(если взят мастер-умение)<br>Точность: Низкая<br><br>Информация о боезапасе:<br>Тип боезапаса: Дробь<br>Начальный боезапас: 20<br>Максимальный боезапас: 60'
+    'Основная информация:<br>Тип оружия: Дробовик<br>Стиль стрельбы: Обрез<br>Отображение количества патронов: Нет<br>Темп стрельбы: Низкий<br>Урон: 960-1920(если взят мастер-умение)<br>Точность: Низкая<br><br>Информация о боезапасе:<br>Тип боезапаса: Дробь<br>Начальный боезапас: 20<br>Максимальный боезапас: 60'
 )">
                         Характеристика
                     </button>
@@ -582,17 +581,21 @@
             <!-- Твои поля формы (input, textarea, кнопка) -->
             <div class="form-group">
                 <label>ИМЯ</label>
-                <input type="text" placeholder="Ваше имя">
+                <input type="text" placeholder="Ваше имя" id="name">
+                <span class="error-msg" id="nameError"></span>
             </div>
             <div class="form-group">
                 <label>ЭЛЕКТРОННАЯ ПОЧТА (EMAIL)</label>
-                <input type="email" placeholder="Ваш email">
+                <input type="email" placeholder="Ваш email" id="email">
+                <span class="error-msg" id="emailError"></span>
             </div>
             <div class="form-group">
                 <label>СООБЩЕНИЕ</label>
-                <textarea rows="5" placeholder="Ваше сообщение..."></textarea>
+                <textarea rows="5" placeholder="Ваше сообщение..." id="message"></textarea>
+                <span class="error-msg" id="messageError"></span>
             </div>
             <button type="submit" class="btn btn-primary" style="width: 100%;">ОТПРАВИТЬ</button>
+            <div id="formStatus"></div>
         </form>
         
     </div>
@@ -630,19 +633,18 @@
         </div>
     </div>
 
-    <script src="js/script.js"></script>
-
     <!-- МОДАЛЬНОЕ ОКНО ДЛЯ ОРУЖИЯ -->
-<div id="weaponModal" class="modal">
-    <div class="modal-content">
-        <span class="close-btn" onclick="closeWeaponModal()">&times;</span>
-        <img id="weaponImg" src="" alt="Оружие">
-        <h3 id="weaponTitle"></h3>
-        <div id="weaponStats" style="text-align: left; margin-top: 15px; background: rgba(224, 58, 47, 0.1); padding: 15px; border-left: 3px solid var(--accent-red);">
-            <!-- Сюда будут выводиться характеристики -->
+    <div id="weaponModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeWeaponModal()">&times;</span>
+            <img id="weaponImg" src="" alt="Оружие">
+            <h3 id="weaponTitle"></h3>
+            <div id="weaponStats" style="text-align: left; margin-top: 15px; background: rgba(224, 58, 47, 0.1); padding: 15px; border-left: 3px solid var(--accent-red);">
+                <!-- Сюда будут выводиться характеристики -->
+            </div>
         </div>
     </div>
-</div>
 
+    <script src="js/script.js"></script>
 </body>
 </html>
