@@ -1,4 +1,5 @@
-// --- ПЛЕЙЛИСТ (ОСТАВЛЯЕМ БЕЗ ИЗМЕНЕНИЙ) ---
+// --- ПЛЕЙЛИСТ ---
+// ВАЖНО: Названия файлов здесь должны ТОЧНО совпадать с названиями в папке audio на GitHub!
 const playlist = [
     { name: "AT DOOM'S GATE", url: "audio/At Doom's Gate.mp3" },
     { name: "BFG DIVISION", url: "audio/Bfg Division.mp3" },
@@ -16,28 +17,45 @@ const playlist = [
 
 let currentTrackIndex = 0;
 let isPlaying = false;
-const audio = new Audio(playlist[currentTrackIndex].url);
+const audio = new Audio();
 audio.loop = false;
 
+// Получаем элементы интерфейса
+const seekSlider = document.getElementById('seekSlider');
+const currentTimeEl = document.getElementById('currentTime');
+const totalTimeEl = document.getElementById('totalTime');
+const volumeSlider = document.getElementById('volumeSlider');
+const musicIcon = document.getElementById('musicIcon');
+
+// --- ИНИЦИАЛИЗАЦИЯ ПРИ ЗАГРУЗКЕ СТРАНИЦЫ ---
 document.addEventListener('DOMContentLoaded', () => {
     const menu = document.getElementById('playlistMenu');
     
-    playlist.forEach((track, index) => {
-        const item = document.createElement('div');
-        item.className = 'playlist-item';
-        if (index === currentTrackIndex) item.classList.add('active-track');
-        
-        item.innerHTML = `<span>${track.name}</span>`;
-        item.onclick = (e) => {
-            e.stopPropagation();
-            playTrack(index);
-        };
-        menu.appendChild(item);
-    });
+    // Создаем список треков в меню
+    if (menu) {
+        playlist.forEach((track, index) => {
+            const item = document.createElement('div');
+            item.className = 'playlist-item';
+            if (index === currentTrackIndex) item.classList.add('active-track');
+            
+            item.innerHTML = `<span>${track.name}</span>`;
+            item.onclick = (e) => {
+                e.stopPropagation();
+                playTrack(index);
+            };
+            menu.appendChild(item);
+        });
+    }
 
     updateTrackName();
+    
+    // Устанавливаем начальную громкость
+    if (volumeSlider) {
+        audio.volume = volumeSlider.value;
+    }
 });
 
+// --- ФУНКЦИИ ПЛЕЕРА ---
 function updateTrackName() {
     const trackNameEl = document.getElementById('trackName');
     if (trackNameEl) trackNameEl.innerText = playlist[currentTrackIndex].name;
@@ -59,34 +77,42 @@ function playTrack(index) {
     // Сброс таймера при смене трека
     if(currentTimeEl) currentTimeEl.innerText = "00:00";
     if(seekSlider) seekSlider.value = 0;
+    if(totalTimeEl) totalTimeEl.innerText = "00:00";
     
     updateTrackName();
     
-    if (!isPlaying) {
-        togglePlay(); 
-    } else {
-        audio.play().catch(e => console.log("Ошибка воспроизведения"));
-    }
+    // Пытаемся включить трек
+    audio.play().then(() => {
+        isPlaying = true;
+        if(musicIcon) musicIcon.innerText = "❚❚";
+    }).catch(e => {
+        console.log("Браузер заблокировал автовоспроизведение. Ждем клика.");
+        isPlaying = false;
+        if(musicIcon) musicIcon.innerText = "▶";
+    });
     
     const menu = document.getElementById('playlistMenu');
     if (menu) menu.classList.remove('active');
 }
 
+// Автопереход к следующему треку
 audio.addEventListener('ended', () => {
     let nextIndex = (currentTrackIndex + 1) % playlist.length;
     playTrack(nextIndex);
 });
 
 function togglePlay() {
-    const icon = document.getElementById('musicIcon');
     if (!isPlaying) {
-        audio.play().catch(e => alert("Нажмите еще раз для включения."));
-        isPlaying = true;
-        if(icon) icon.innerText = "❚❚";
+        audio.play().then(() => {
+            isPlaying = true;
+            if(musicIcon) musicIcon.innerText = "❚❚";
+        }).catch(e => {
+            console.log("Нажмите еще раз для включения звука.");
+        });
     } else {
         audio.pause();
         isPlaying = false;
-        if(icon) icon.innerText = "▶";
+        if(musicIcon) musicIcon.innerText = "▶";
     }
 }
 
@@ -96,6 +122,7 @@ function toggleMusicMenu(event) {
     if (menu) menu.classList.toggle('active');
 }
 
+// Закрытие меню при клике вне его области
 document.addEventListener('click', (e) => {
     const menu = document.getElementById('playlistMenu');
     const wrapper = document.querySelector('.playlist-wrapper');
@@ -104,44 +131,14 @@ document.addEventListener('click', (e) => {
     }
 });
 
-// --- ЗВУК ДОСЬЕ ---
-let isSpeaking = false;
-const introSound = new Audio('audio/doom.mp3'); 
-
-function toggleSpeak() {
-    const btn = document.getElementById('speakBtn');
-    
-    if (isSpeaking) {
-        introSound.pause();
-        introSound.currentTime = 0;
-        isSpeaking = false;
-        btn.innerHTML = "🔊 Ярость";
-        btn.style.background = "#1a1a1a";
-        btn.style.color = "var(--accent-red)";
-    } else {
-        introSound.play().catch(e => console.log("Ошибка воспроизведения звука"));
-        isSpeaking = true;
-        btn.innerHTML = "⏹ Остановить звук";
-        btn.style.background = "var(--accent-red)";
-        btn.style.color = "#fff";
-    }
-}
-
 // --- ЛОГИКА ГРОМКОСТИ ---
-const volumeSlider = document.getElementById('volumeSlider');
 if (volumeSlider) {
-    audio.volume = volumeSlider.value;
     volumeSlider.addEventListener('input', function() {
         audio.volume = this.value;
     });
 }
 
-// --- ЛОГИКА ПЕРЕМОТКИ ВРЕМЕНИ И ОТОБРАЖЕНИЯ ТАЙМЕРА ---
-const seekSlider = document.getElementById('seekSlider');
-const currentTimeEl = document.getElementById('currentTime');
-const totalTimeEl = document.getElementById('totalTime');
-
-// Функция для перевода секунд в формат MM:SS
+// --- ЛОГИКА ПЕРЕМОТКИ И ТАЙМЕРА ---
 function formatTime(seconds) {
     if (isNaN(seconds)) return "00:00";
     const min = Math.floor(seconds / 60);
@@ -149,13 +146,13 @@ function formatTime(seconds) {
     return `${min.toString().padStart(2, '0')}:${sec.toString().padStart(2, '0')}`;
 }
 
-if (seekSlider) {
-    // Когда трек загружается, показываем его общую длительность
-    audio.addEventListener('loadedmetadata', function() {
-        if (totalTimeEl) totalTimeEl.innerText = formatTime(audio.duration);
-    });
+// Загружаем длительность трека, как только браузер считает данные
+audio.addEventListener('loadedmetadata', function() {
+    if (totalTimeEl) totalTimeEl.innerText = formatTime(audio.duration);
+});
 
-    // Когда музыка играет, обновляем текущее время и ползунок
+if (seekSlider) {
+    // Обновляем ползунок и текущее время во время игры
     audio.addEventListener('timeupdate', function() {
         if (!seekSlider.dragging) {
             const percent = (audio.currentTime / audio.duration) * 100;
@@ -168,84 +165,93 @@ if (seekSlider) {
         }
     });
 
-    seekSlider.addEventListener('mousedown', function() {
-        seekSlider.dragging = true;
-    });
-
+    // Перемотка мышкой
+    seekSlider.addEventListener('mousedown', function() { seekSlider.dragging = true; });
     seekSlider.addEventListener('mouseup', function() {
         seekSlider.dragging = false;
-        if (audio.duration) {
-            const time = (seekSlider.value / 100) * audio.duration;
-            audio.currentTime = time;
-        }
+        if (audio.duration) audio.currentTime = (seekSlider.value / 100) * audio.duration;
     });
-
-    seekSlider.addEventListener('touchstart', function() {
-        seekSlider.dragging = true;
-    });
-
+    
+    // Перемотка на телефонах (тач)
+    seekSlider.addEventListener('touchstart', function() { seekSlider.dragging = true; });
     seekSlider.addEventListener('touchend', function() {
         seekSlider.dragging = false;
-        if (audio.duration) {
-            const time = (seekSlider.value / 100) * audio.duration;
-            audio.currentTime = time;
-        }
+        if (audio.duration) audio.currentTime = (seekSlider.value / 100) * audio.duration;
     });
 }
 
-// --- НОВОЕ: МОДАЛЬНОЕ ОКНО ДЕМОНОВ ---
+// --- ЗВУК ДОСЬЕ (ЯРОСТЬ) ---
+let isSpeaking = false;
+const introSound = new Audio('audio/doom.mp3'); 
+
+function toggleSpeak() {
+    const btn = document.getElementById('speakBtn');
+    if (!btn) return;
+    
+    if (isSpeaking) {
+        introSound.pause();
+        introSound.currentTime = 0;
+        isSpeaking = false;
+        btn.innerHTML = "🔊 Ярость";
+        btn.style.background = "#1a1a1a";
+        btn.style.color = "var(--accent-red)";
+    } else {
+        introSound.play().catch(e => console.log("Ошибка воспроизведения звука досье"));
+        isSpeaking = true;
+        btn.innerHTML = "⏹ Остановить звук";
+        btn.style.background = "var(--accent-red)";
+        btn.style.color = "#fff";
+    }
+}
+
+// --- МОДАЛЬНОЕ ОКНО ДЕМОНОВ ---
 function openModal(imgSrc, title, desc) {
     const modal = document.getElementById('demonModal');
+    if (!modal) return;
     document.getElementById('modalImg').src = imgSrc;
     document.getElementById('modalTitle').innerText = title;
     document.getElementById('modalDesc').innerText = desc;
     modal.classList.add('active');
-    document.body.style.overflow = 'hidden'; // Блокируем скролл фона
+    document.body.style.overflow = 'hidden';
 }
 
 function closeModal() {
     const modal = document.getElementById('demonModal');
+    if (!modal) return;
     modal.classList.remove('active');
-    document.body.style.overflow = ''; // Возвращаем скролл
+    document.body.style.overflow = '';
 }
 
-// Закрытие по клику вне окна
-window.onclick = function(event) {
-    const modal = document.getElementById('demonModal');
-    if (event.target === modal) {
-        closeModal();
-    }
-}
-
-// --- НОВОЕ: БУРГЕР-МЕНЮ ---
+// --- БУРГЕР-МЕНЮ ---
 function toggleMenu() {
     const nav = document.getElementById('navMenu');
-    nav.classList.toggle('active');
+    if (nav) nav.classList.toggle('active');
 }
 
 document.querySelectorAll('#navMenu a').forEach(link => {
     link.addEventListener('click', () => {
-        document.getElementById('navMenu').classList.remove('active');
+        const nav = document.getElementById('navMenu');
+        if (nav) nav.classList.remove('active');
     });
 });
 
-// --- НОВОЕ: ОТПРАВКА ФОРМЫ ЧЕРЕЗ FORMSPREE ---
+// --- ФОРМА (FORMSPREE) ---
 const form = document.getElementById('contactForm');
 if (form) {
     form.addEventListener('submit', function(e) {
         e.preventDefault(); 
-
         const name = document.getElementById('name').value.trim();
         const email = document.getElementById('email').value.trim();
         const message = document.getElementById('message').value.trim();
         const status = document.getElementById('formStatus');
         
         document.querySelectorAll('.error-msg').forEach(el => el.innerText = '');
-        status.className = '';
-        status.innerText = '';
+        if (status) {
+            status.className = '';
+            status.innerText = '';
+        }
 
         let isValid = true;
-
         if (name === '') {
             document.getElementById('nameError').innerText = 'Введите имя';
             isValid = false;
@@ -263,8 +269,7 @@ if (form) {
         }
 
         if (!isValid) return;
-
-        status.innerText = 'Отправка...';
+        if (status) status.innerText = 'Отправка...';
         
         fetch(form.action, {
             method: 'POST',
@@ -272,32 +277,37 @@ if (form) {
             headers: { 'Accept': 'application/json' }
         }).then(response => {
             if (response.ok) {
-                status.innerText = 'Сообщение успешно отправлено!';
-                status.className = 'success';
+                if (status) {
+                    status.innerText = 'Сообщение успешно отправлено!';
+                    status.className = 'success';
+                }
                 form.reset();
             } else {
-                status.innerText = 'Ошибка при отправке. Попробуйте позже.';
-                status.className = 'error';
+                if (status) {
+                    status.innerText = 'Ошибка при отправке. Попробуйте позже.';
+                    status.className = 'error';
+                }
             }
         }).catch(() => {
-            status.innerText = 'Ошибка сети. Проверьте подключение.';
-            status.className = 'error';
+            if (status) {
+                status.innerText = 'Ошибка сети. Проверьте подключение.';
+                status.className = 'error';
+            }
         });
     });
 }
 
-// --- МОДАЛЬНОЕ ОКНО ДЛЯ ОРУЖИЯ ---
-
+// --- МОДАЛЬНОЕ ОКНО ОРУЖИЯ ---
 function openWeaponModal(title, imgSrc, statsHTML) {
     const modal = document.getElementById('weaponModal');
+    if (!modal) return;
+    
     const modalTitle = document.getElementById('weaponTitle');
     const modalImg = document.getElementById('weaponImg');
     const modalStats = document.getElementById('weaponStats');
 
-    // Заполняем данными
     modalTitle.innerText = title;
     
-    // Если картинки нет, скрываем тег img
     if (imgSrc && imgSrc !== '') {
         modalImg.src = imgSrc;
         modalImg.style.display = 'block';
@@ -306,19 +316,23 @@ function openWeaponModal(title, imgSrc, statsHTML) {
     }
     
     modalStats.innerHTML = statsHTML;
-
-    // Показываем окно
     modal.classList.add('active');
 }
 
 function closeWeaponModal() {
-    document.getElementById('weaponModal').classList.remove('active');
+    const modal = document.getElementById('weaponModal');
+    if (modal) modal.classList.remove('active');
 }
 
-// Закрытие окна по клику вне его области
+// Глобальные слушатели кликов вне модальных окон
 window.addEventListener('click', function(event) {
-    const modal = document.getElementById('weaponModal');
-    if (event.target === modal) {
+    const demonModal = document.getElementById('demonModal');
+    const weaponModal = document.getElementById('weaponModal');
+    
+    if (event.target === demonModal) {
+        closeModal();
+    }
+    if (event.target === weaponModal) {
         closeWeaponModal();
     }
 });
