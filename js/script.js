@@ -349,3 +349,18 @@ window.addEventListener('click', function(event) {
         closeWeaponModal();
     }
 });
+// --- ХАК ДЛЯ ОБХОДА БЛОКИРОВКИ ЗВУКА ---
+// Этот код включается при первом клике пользователя в любом месте страницы
+document.body.addEventListener('click', function() {
+    // Если музыка на паузе и мы еще не пытались ее включить
+    if (audio.paused && !isPlaying) {
+        audio.play().then(() => {
+            isPlaying = true;
+            const icon = document.getElementById('musicIcon');
+            if (icon) icon.innerText = "❚❚";
+            console.log("Музыка автоматически включилась после клика по странице!");
+        }).catch(e => {
+            console.log("Не удалось включить музыку после клика: ", e);
+        });
+    }
+}, { once: true }); // { once: true } означает, что это сработает только 1 раз
