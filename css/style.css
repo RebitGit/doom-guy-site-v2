@@ -607,44 +607,52 @@ footer a { color: var(--accent-red); margin: 0 10px; }
 }
 
 /* =========================================
-   АДАПТИВНОСТЬ ДЛЯ ТЕЛЕФОНОВ (ФИНАЛ)
+   АДАПТИВНОСТЬ ДЛЯ ТЕЛЕФОНОВ (ВЫРАВНИВАНИЕ)
    ========================================= */
 @media (max-width: 600px) {
-    /* Шапка */
+    /* 1. Настраиваем шапку через Grid (сетку) */
     header { 
         padding: 10px 15px; 
         height: auto;        
-        flex-wrap: wrap;     
-        justify-content: space-between;
+        display: grid;
+        grid-template-columns: 1fr auto; /* Логотип слева, бургер справа */
+        grid-template-rows: auto auto;    /* Две строки: верх и низ */
+        gap: 10px;                        /* Расстояние между строками */
         align-items: center;
     }
     
-    .logo { font-size: 20px; }
+    .logo { 
+        font-size: 20px; 
+        grid-column: 1;
+        grid-row: 1;
+    }
 
     .burger-btn { 
         display: block; 
-        margin-left: auto; 
+        grid-column: 2;
+        grid-row: 1;
+        padding: 5px 10px;
     }
 
-    /* Блок управления */
+    /* 2. Блок управления (Плеер + меню) ставим на вторую строку */
     .controls {
-        width: 100%;         
+        grid-column: 1 / -1; /* Растягиваем на всю ширину */
+        grid-row: 2;
         display: flex;
-        flex-wrap: wrap;     
-        justify-content: center; /* Центрируем содержимое */
-        margin-top: 10px;    
-        gap: 10px;
+        justify-content: center; /* Центрируем плеер */
+        width: 100%;
+        margin-top: 5px;
+        gap: 0;
     }
 
-    /* Плеер */
+    /* 3. Плеер */
     .playlist-wrapper {
         display: flex !important; 
         width: 100%;              
-        margin-right: 0;
-        justify-content: center; /* Центрируем плеер */
+        margin: 0;
+        justify-content: center; 
     }
 
-    /* Контейнер для кнопки и названия */
     .music-controls-container {
         width: auto;               
         flex-grow: 0;              
@@ -664,23 +672,25 @@ footer a { color: var(--accent-red); margin: 0 10px; }
         font-size: 13px;
         padding: 0 15px;
         border-left: 1px solid var(--accent-red); 
-        max-width: 220px;          
+        max-width: 250px;          
     }
 
-    /* Скрываем ползунки */
+    /* 4. Скрываем ползунки */
     .music-extra-controls {
         display: none !important; 
     }
 
-    /* Выпадающее меню */
+    /* 5. Выпадающее меню треков */
     .playlist-menu {
         width: 100%; 
         top: 100%;
         right: 0;
     }
 
-    /* Навигация */
-    nav { display: none; }
+    /* 6. Навигация */
+    nav { 
+        display: none; 
+    }
     nav.active {
         display: flex; 
         flex-direction: column; 
@@ -693,7 +703,7 @@ footer a { color: var(--accent-red); margin: 0 10px; }
         border-bottom: 2px solid var(--accent-red);
         box-shadow: 0 10px 30px rgba(0,0,0,0.9); 
         z-index: 999;
-        max-height: calc(100vh - 100px); 
+        max-height: calc(100vh - 110px); 
         overflow-y: auto;
     }
     nav.active a {
@@ -701,12 +711,12 @@ footer a { color: var(--accent-red); margin: 0 10px; }
         width: 100%; text-align: center;
     }
 
-    /* Сетки */
+    /* 7. Сетки в одну колонку */
     .bestiary-grid, .arsenal, .powers-grid, .facts-grid { 
         grid-template-columns: 1fr; 
     }
 
-    /* Отступы и остальное */
+    /* 8. Остальные настройки */
     .section { padding: 60px 15px; }
     .hero { height: 85vh; }
     .hero h1 { font-size: 3rem; }
