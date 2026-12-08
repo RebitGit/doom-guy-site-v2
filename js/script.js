@@ -16,9 +16,9 @@ const playlist = [
 
 let currentTrackIndex = 0;
 let isPlaying = false;
-// Используем тег <audio id="bgAudio"> из HTML
 const audio = document.getElementById('bgAudio'); 
 
+// Получаем элементы интерфейса
 const seekSlider = document.getElementById('seekSlider');
 const currentTimeEl = document.getElementById('currentTime');
 const totalTimeEl = document.getElementById('totalTime');
@@ -83,14 +83,13 @@ audio.addEventListener('ended', () => {
     playTrack(nextIndex);
 });
 
-// Простая функция для кнопки Play
 function togglePlay() {
     if (audio.paused) {
         audio.play().then(() => {
             isPlaying = true;
             if(musicIcon) musicIcon.innerText = "❚❚";
         }).catch(e => {
-            isPlaying = false;
+            console.log("Ошибка воспроизведения: ", e);
         });
     } else {
         audio.pause();
@@ -99,6 +98,7 @@ function togglePlay() {
     }
 }
 
+// --- ВОТ ЭТА ФУНКЦИЯ БЫЛА ПОТЕРЯНА ---
 function toggleMusicMenu(event) {
     event.stopPropagation();
     const menu = document.getElementById('playlistMenu');
@@ -180,6 +180,7 @@ function openModal(imgSrc, title, desc) {
     modal.classList.add('active');
     document.body.style.overflow = 'hidden';
 }
+
 function closeModal() {
     const modal = document.getElementById('demonModal');
     if (!modal) return;
@@ -191,6 +192,7 @@ function toggleMenu() {
     const nav = document.getElementById('navMenu');
     if (nav) nav.classList.toggle('active');
 }
+
 document.querySelectorAll('#navMenu a').forEach(link => {
     link.addEventListener('click', () => {
         const nav = document.getElementById('navMenu');
@@ -250,10 +252,12 @@ function openWeaponModal(title, imgSrc, statsHTML) {
     modalStats.innerHTML = statsHTML;
     modal.classList.add('active');
 }
+
 function closeWeaponModal() {
     const modal = document.getElementById('weaponModal');
     if (modal) modal.classList.remove('active');
 }
+
 window.addEventListener('click', function(event) {
     const demonModal = document.getElementById('demonModal');
     const weaponModal = document.getElementById('weaponModal');
