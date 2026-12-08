@@ -264,3 +264,27 @@ window.addEventListener('click', function(event) {
     if (event.target === demonModal) closeModal();
     if (event.target === weaponModal) closeWeaponModal();
 });
+
+// --- КНОПКА "НАВЕРХ" ---
+document.addEventListener('DOMContentLoaded', () => {
+    const scrollToTopBtn = document.getElementById('scrollToTopBtn');
+
+    if (scrollToTopBtn) {
+        // Показываем/скрываем кнопку при прокрутке
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) { // Если прокрутили больше 300px
+                scrollToTopBtn.classList.add('show');
+            } else {
+                scrollToTopBtn.classList.remove('show');
+            }
+        });
+
+        // Плавный скролл наверх при клике
+        scrollToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+    }
+});
