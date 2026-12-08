@@ -607,10 +607,10 @@ footer a { color: var(--accent-red); margin: 0 10px; }
 }
 
 /* =========================================
-   АДАПТИВНОСТЬ ДЛЯ ТЕЛЕФОНОВ (ФИНАЛЬНАЯ)
+   АДАПТИВНОСТЬ ДЛЯ ТЕЛЕФОНОВ (ФИНАЛ)
    ========================================= */
 @media (max-width: 600px) {
-    /* 1. Шапка на телефоне */
+    /* Шапка */
     header { 
         padding: 10px 15px; 
         height: auto;        
@@ -624,70 +624,62 @@ footer a { color: var(--accent-red); margin: 0 10px; }
     .burger-btn { 
         display: block; 
         margin-left: auto; 
-        padding: 5px 10px; 
     }
 
-    /* 2. Блок управления */
+    /* Блок управления */
     .controls {
         width: 100%;         
         display: flex;
         flex-wrap: wrap;     
-        justify-content: center;
+        justify-content: center; /* Центрируем содержимое */
         margin-top: 10px;    
         gap: 10px;
     }
 
-    /* 3. Плеер */
+    /* Плеер */
     .playlist-wrapper {
         display: flex !important; 
         width: 100%;              
         margin-right: 0;
         justify-content: center; /* Центрируем плеер */
-        order: 1;                 
     }
 
-    /* Делаем единый блок для кнопки и названия */
+    /* Контейнер для кнопки и названия */
     .music-controls-container {
         width: auto;               
         flex-grow: 0;              
-        display: flex;             /* Выстраиваем в линию */
     }
 
     /* Кнопка Play */
     .btn-play {
         padding: 0 20px;           
         font-size: 18px;           
-        border-right: none;        /* Убираем двойную рамку */
-        border-radius: 2px 0 0 2px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
+        border-right: none;        
     }
 
     /* Название трека */
     .btn-menu {
         width: auto;               
-        flex-grow: 0;              /* Больше не растягиваем */
+        flex-grow: 0;              
         font-size: 13px;
         padding: 0 15px;
-        border-left: 1px solid var(--accent-red); /* Четкая граница между кнопкой и текстом */
-        border-radius: 0 2px 2px 0;
-        max-width: 220px;          /* Ограничиваем ширину, чтобы текст не улетал */
+        border-left: 1px solid var(--accent-red); 
+        max-width: 220px;          
     }
 
-    /* 4. Скрываем ползунки */
+    /* Скрываем ползунки */
     .music-extra-controls {
         display: none !important; 
     }
 
-    /* 5. Выпадающее меню треков */
+    /* Выпадающее меню */
     .playlist-menu {
         width: 100%; 
         top: 100%;
         right: 0;
     }
 
-    /* 6. Навигация */
+    /* Навигация */
     nav { display: none; }
     nav.active {
         display: flex; 
@@ -703,51 +695,38 @@ footer a { color: var(--accent-red); margin: 0 10px; }
         z-index: 999;
         max-height: calc(100vh - 100px); 
         overflow-y: auto;
-        order: 3; 
     }
     nav.active a {
         padding: 15px 0; font-size: 16px; border-bottom: 1px solid #2a2a31; 
         width: 100%; text-align: center;
     }
 
-    /* 7. Сетки в одну колонку */
+    /* Сетки */
     .bestiary-grid, .arsenal, .powers-grid, .facts-grid { 
         grid-template-columns: 1fr; 
     }
 
-    /* 8. Отступы секций */
+    /* Отступы и остальное */
     .section { padding: 60px 15px; }
-
-    /* 9. Главный экран */
     .hero { height: 85vh; }
     .hero h1 { font-size: 3rem; }
     .hero p { font-size: 0.9rem; padding: 0 15px; }
-
-    /* 10. Досье */
     .about-top { flex-direction: column-reverse; gap: 20px; }
     .about-image-box { flex: none; width: 100%; margin-top: 0; }
     .character-img { max-width: 250px; }
-
-    /* 11. История */
     .era-content { grid-template-columns: 1fr; }
     .era-content img { height: 200px; }
     .era-title { font-size: 1.5rem; }
     .section-title { font-size: 2.2rem; }
-
-    /* 12. Контакты */
     #contact { min-height: 100vh; padding: 60px 15px; }
     .bg-video { opacity: 0.2; }
     #contactForm { padding: 20px; }
     .contact-content { padding: 60px 10px; }
-
-    /* 13. Эпилог */
     .epilogue { padding: 60px 15px; }
     .epilogue-quote { font-size: 1.1rem; }
-
-    /* 14. Модальные окна */
     .modal-content { padding: 20px; width: 95%; }
     .modal-content img { max-height: 250px; }
-}
+}ы
 
 /* =========================================
    КАСТОМНЫЕ КУРСОРЫ
