@@ -748,3 +748,54 @@ button,
 input[type="submit"] {
     cursor: url('../img/cursor-pointer.png'), pointer;
 }
+
+/* =========================================
+   КНОПКА "НАВЕРХ"
+   ========================================= */
+.scroll-to-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    background: var(--surface);
+    color: var(--accent-red);
+    border: 2px solid var(--accent-red);
+    border-radius: 50%;
+    font-size: 20px;
+    cursor: pointer;
+    z-index: 1500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+    transition: all 0.3s ease;
+    box-shadow: 0 0 15px rgba(224, 58, 47, 0.3);
+}
+
+/* Класс, который включает кнопку (добавляется через JS) */
+.scroll-to-top.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.scroll-to-top:hover {
+    background: var(--accent-red);
+    color: #fff;
+    box-shadow: 0 0 25px var(--accent-red);
+    transform: translateY(-5px); /* Чуть подпрыгивает при наведении */
+}
+
+/* На мобилках делаем кнопку чуть меньше, чтобы не мешала */
+@media (max-width: 600px) {
+    .scroll-to-top {
+        bottom: 20px;
+        right: 20px;
+        width: 40px;
+        height: 40px;
+        font-size: 16px;
+    }
+}
