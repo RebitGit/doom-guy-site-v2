@@ -29,8 +29,8 @@
                         </div>
                     </div>
 
-                    <button class="btn-play" id="musicBtn" onclick="togglePlay()">
-                        <span id="musicIcon">▶</span>
+                    <button class="btn-play" id="musicBtn" onclick="document.getElementById('audioPlayer').play(); this.querySelector('span').innerText = '❚❚';">
+                         <span id="musicIcon">▶</span>
                     </button>
                 </div>
 
