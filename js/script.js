@@ -1,5 +1,4 @@
 // --- ПЛЕЙЛИСТ ---
-// Убедись, что названия файлов здесь ТОЧНО совпадают с тем, что лежит в папке audio на GitHub
 const playlist = [
     { name: "AT DOOM'S GATE", url: "audio/At_Dooms_Gate.mp3" },
     { name: "BFG DIVISION", url: "audio/Bfg_Division.mp3" },
@@ -17,10 +16,9 @@ const playlist = [
 
 let currentTrackIndex = 0;
 let isPlaying = false;
-const audio = new Audio();
-audio.loop = false;
+// Используем тег <audio id="bgAudio"> из HTML
+const audio = document.getElementById('bgAudio'); 
 
-// Получаем элементы интерфейса
 const seekSlider = document.getElementById('seekSlider');
 const currentTimeEl = document.getElementById('currentTime');
 const totalTimeEl = document.getElementById('totalTime');
@@ -62,19 +60,16 @@ function playTrack(index) {
     currentTrackIndex = index;
     audio.src = playlist[currentTrackIndex].url;
     
-    // Сброс таймера при смене трека
     if(currentTimeEl) currentTimeEl.innerText = "00:00";
     if(seekSlider) seekSlider.value = 0;
     if(totalTimeEl) totalTimeEl.innerText = "00:00";
     
     updateTrackName();
     
-    // Пытаемся включить трек
     audio.play().then(() => {
         isPlaying = true;
         if(musicIcon) musicIcon.innerText = "❚❚";
     }).catch(e => {
-        // Если браузер заблокировал, просто ждем клика
         isPlaying = false;
         if(musicIcon) musicIcon.innerText = "▶";
     });
@@ -83,38 +78,24 @@ function playTrack(index) {
     if (menu) menu.classList.remove('active');
 }
 
-// Автопереход к следующему треку
 audio.addEventListener('ended', () => {
     let nextIndex = (currentTrackIndex + 1) % playlist.length;
     playTrack(nextIndex);
 });
 
+// Простая функция для кнопки Play
 function togglePlay() {
-    const icon = document.getElementById('musicIcon');
-    
-    // Если трек не выбран, выбираем первый по умолчанию
-    if (!audio.src) {
-        audio.src = playlist[currentTrackIndex].url;
-    }
-
     if (audio.paused) {
-        // Используем прямой вызов play
-        const playPromise = audio.play();
-        
-        if (playPromise !== undefined) {
-            playPromise.then(() => {
-                isPlaying = true;
-                if(icon) icon.innerText = "❚❚";
-            }).catch(error => {
-                // Если браузер блокирует, меняем иконку принудительно
-                isPlaying = true;
-                if(icon) icon.innerText = "❚❚";
-            });
-        }
+        audio.play().then(() => {
+            isPlaying = true;
+            if(musicIcon) musicIcon.innerText = "❚❚";
+        }).catch(e => {
+            isPlaying = false;
+        });
     } else {
         audio.pause();
         isPlaying = false;
-        if(icon) icon.innerText = "▶";
+        if(musicIcon) musicIcon.innerText = "▶";
     }
 }
 
@@ -124,7 +105,6 @@ function toggleMusicMenu(event) {
     if (menu) menu.classList.toggle('active');
 }
 
-// Закрытие меню при клике вне его области
 document.addEventListener('click', (e) => {
     const menu = document.getElementById('playlistMenu');
     const wrapper = document.querySelector('.playlist-wrapper');
@@ -133,14 +113,13 @@ document.addEventListener('click', (e) => {
     }
 });
 
-// --- ЛОГИКА ГРОМКОСТИ ---
 if (volumeSlider) {
     volumeSlider.addEventListener('input', function() {
         audio.volume = this.value;
     });
 }
 
-// --- ЛОГИКА ПЕРЕМОТКИ И ТАЙМЕРА ---
+// --- ТАЙМЕР ---
 function formatTime(seconds) {
     if (isNaN(seconds)) return "00:00";
     const min = Math.floor(seconds / 60);
@@ -166,14 +145,9 @@ if (seekSlider) {
         seekSlider.dragging = false;
         if (audio.duration) audio.currentTime = (seekSlider.value / 100) * audio.duration;
     });
-    seekSlider.addEventListener('touchstart', function() { seekSlider.dragging = true; });
-    seekSlider.addEventListener('touchend', function() {
-        seekSlider.dragging = false;
-        if (audio.duration) audio.currentTime = (seekSlider.value / 100) * audio.duration;
-    });
 }
 
-// --- ЗВУК ДОСЬЕ (ЯРОСТЬ) ---
+// --- ОСТАЛЬНОЙ ФУНКЦИОНАЛ ---
 let isSpeaking = false;
 const introSound = new Audio('audio/doom.mp3'); 
 
@@ -197,7 +171,6 @@ function toggleSpeak() {
     }
 }
 
-// --- МОДАЛЬНОЕ ОКНО ДЕМОНОВ ---
 function openModal(imgSrc, title, desc) {
     const modal = document.getElementById('demonModal');
     if (!modal) return;
@@ -207,7 +180,6 @@ function openModal(imgSrc, title, desc) {
     modal.classList.add('active');
     document.body.style.overflow = 'hidden';
 }
-
 function closeModal() {
     const modal = document.getElementById('demonModal');
     if (!modal) return;
@@ -215,12 +187,10 @@ function closeModal() {
     document.body.style.overflow = '';
 }
 
-// --- БУРГЕР-МЕНЮ ---
 function toggleMenu() {
     const nav = document.getElementById('navMenu');
     if (nav) nav.classList.toggle('active');
 }
-
 document.querySelectorAll('#navMenu a').forEach(link => {
     link.addEventListener('click', () => {
         const nav = document.getElementById('navMenu');
@@ -228,7 +198,6 @@ document.querySelectorAll('#navMenu a').forEach(link => {
     });
 });
 
-// --- ФОРМА (FORMSPREE) ---
 const form = document.getElementById('contactForm');
 if (form) {
     form.addEventListener('submit', function(e) {
@@ -267,7 +236,6 @@ if (form) {
     });
 }
 
-// --- МОДАЛЬНОЕ ОКНО ОРУЖИЯ ---
 function openWeaponModal(title, imgSrc, statsHTML) {
     const modal = document.getElementById('weaponModal');
     if (!modal) return;
@@ -282,12 +250,10 @@ function openWeaponModal(title, imgSrc, statsHTML) {
     modalStats.innerHTML = statsHTML;
     modal.classList.add('active');
 }
-
 function closeWeaponModal() {
     const modal = document.getElementById('weaponModal');
     if (modal) modal.classList.remove('active');
 }
-
 window.addEventListener('click', function(event) {
     const demonModal = document.getElementById('demonModal');
     const weaponModal = document.getElementById('weaponModal');
