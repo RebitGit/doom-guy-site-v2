@@ -464,6 +464,7 @@ nav a:hover { color: var(--accent-red); text-shadow: 0 0 10px var(--accent-red);
     border-top: 3px solid var(--accent-red);
     border-radius: 4px;
     width: 100%;
+    max-width: 600px; 
     display: flex;
     flex-direction: column;
     gap: 20px;
