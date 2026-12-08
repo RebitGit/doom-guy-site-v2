@@ -29,13 +29,14 @@
                         </div>
                     </div>
 
-                    <button class="btn-play" id="musicBtn" onclick="document.getElementById('audioPlayer').play(); this.querySelector('span').innerText = '❚❚';">
-                         <span id="musicIcon">▶</span>
+                    <!-- Кнопка Play теперь управляет тегом audio напрямую -->
+                    <button class="btn-play" id="musicBtn" onclick="togglePlay()">
+                        <span id="musicIcon">▶</span>
                     </button>
                 </div>
 
                 <button class="btn-menu" onclick="toggleMusicMenu(event)">
-                    <span id="trackName">THE ONLY THING THEY FEAR IS YOU</span> <span style="font-size: 10px; margin-left: 5px;">▼</span>
+                    <span id="trackName">AT DOOM'S GATE</span> <span style="font-size: 10px; margin-left: 5px;">▼</span>
                 </button>
                 
                 <div class="playlist-menu" id="playlistMenu">
@@ -416,7 +417,7 @@
             <button class="btn" style="margin-top: 15px; width: 100%; justify-content: center;"
                 onclick="openWeaponModal(
     'Клинок Крусибла / Горнило', 
-    'img/Crucible.png', 
+    'img/Crucible.webp', 
     'Основная информация:<br>Тип оружия: Меч<br>Локация: Миссия «Тарас Набад»(создание)<br>Дальность стрельбы: Близкий<br>Урон: Мгновенно смертельный<br><br>Информация о боезапасе:<br>Тип боезапаса: Аргент-энергия'
 )">
     Характеристика
@@ -645,7 +646,9 @@
         </div>
     </div>
 
+    <!-- ТЕГ AUDIO ДЛЯ ПРЯМОГО ВОСПРОИЗВЕДЕНИЯ -->
+    <audio id="bgAudio" src="audio/At_Dooms_Gate.mp3" loop></audio>
+
     <script src="js/script.js"></script>
-    <audio id="audioPlayer" src="audio/At_Dooms_Gate.mp3" loop></audio>
 </body>
 </html>
