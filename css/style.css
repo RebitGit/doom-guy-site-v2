@@ -607,158 +607,137 @@ footer a { color: var(--accent-red); margin: 0 10px; }
 }
 
 /* =========================================
-   АДАПТИВНОСТЬ ДЛЯ ТЕЛЕФОНОВ (С ПЛЕЕРОМ)
+   АДАПТИВНОСТЬ ДЛЯ ТЕЛЕФОНОВ (ФИНАЛЬНАЯ)
    ========================================= */
 @media (max-width: 600px) {
-    /* 1. Сетки карточек в одну колонку */
-    .bestiary-grid, .arsenal, .powers-grid, .facts-grid { 
-        grid-template-columns: 1fr; 
-    }
-    
-    /* 2. Уменьшаем отступы секций */
-    .section { 
-        padding: 60px 15px; 
-    }
-    
-    /* 3. Настраиваем шапку (делаем в два этажа) */
+    /* 1. Шапка на телефоне: два ряда */
     header { 
         padding: 10px 15px; 
-        height: auto; /* Убираем жесткую высоту */
-        flex-wrap: wrap; /* Разрешаем перенос элементов */
-        gap: 10px;
+        height: auto;        /* Убираем фиксированную высоту */
+        flex-wrap: wrap;     /* Разрешаем перенос элементов на новую строку */
+        justify-content: space-between;
+        align-items: center;
     }
     
-    /* Логотип и бургер остаются на первой строке */
-    .logo {
-        flex-grow: 1; /* Логотип занимает свободное место */
+    .logo { 
+        font-size: 20px; 
     }
+
+    /* Бургер-меню прижимаем вправо */
     .burger-btn { 
         display: block; 
-        order: 2; /* Бургер справа */
+        margin-left: auto; 
     }
 
-    /* 4. Плеер переезжает на вторую строку */
+    /* 2. Блок управления (Плеер + Навигация) */
     .controls {
-        order: 3; /* Плеер идет после логотипа и бургера */
-        width: 100%;
+        width: 100%;         /* Занимает всю ширину */
+        display: flex;
+        flex-wrap: wrap;     /* Разрешаем перенос меню под плеер */
         justify-content: center;
-        height: auto;
-        margin-top: 5px;
+        margin-top: 10px;    /* Отступ от логотипа */
+        gap: 10px;
     }
 
+    /* 3. Плеер */
     .playlist-wrapper {
-        width: 100%;
+        display: flex !important; /* ПРИНУДИТЕЛЬНО ВОЗВРАЩАЕМ ПЛЕЕР */
+        width: 100%;              /* Плеер на всю ширину */
         margin-right: 0;
         justify-content: center;
+        order: 1;                 /* Плеер идет первым */
     }
 
-    /* 5. Прячем ненужные ползунки на телефоне */
-    .music-extra-controls {
-        display: none !important;
-    }
-
-    /* 6. Делаем кнопку Play и название трека удобными */
     .music-controls-container {
-        flex-grow: 1;
-    }
-    .btn-play {
-        flex-grow: 0; /* Кнопка Play не растягивается */
-        padding: 0 20px;
-    }
-    .btn-menu {
-        flex-grow: 1; /* Название трека растягивается */
+        width: 50%;               /* Кнопка Play занимает половину ширины */
         justify-content: center;
-        font-size: 14px; /* Чуть увеличиваем шрифт */
     }
-    
-    /* Выпадающее меню привязываем к правому краю */
+
+    .btn-menu {
+        width: 50%;               /* Название трека занимает половину ширины */
+        font-size: 12px;
+        justify-content: center;
+    }
+
+    /* 4. Скрываем ползунки на телефоне */
+    .music-extra-controls {
+        display: none !important; 
+    }
+
+    /* 5. Выпадающее меню треков на телефоне */
     .playlist-menu {
-        right: 0;
-        width: 100%;
-    }
-
-    /* 7. Настраиваем главный экран */
-    .hero {
-        height: 85vh; 
-    }
-    .hero h1 {
-        font-size: 3rem; 
-    }
-    .hero p {
-        font-size: 0.9rem;
-        padding: 0 15px;
-    }
-
-    /* 8. Настраиваем досье */
-    .about-top {
-        flex-direction: column-reverse; 
-        gap: 20px;
-    }
-    .about-image-box {
-        flex: none;
-        width: 100%;
-        margin-top: 0;
-    }
-    .character-img {
-        max-width: 250px;
-    }
-
-    /* 9. Настраиваем историю */
-    .era-content {
-        grid-template-columns: 1fr;
-    }
-    .era-content img {
-        height: 200px;
-    }
-    .era-title {
-        font-size: 1.5rem;
-    }
-    .section-title {
-        font-size: 2.2rem;
-    }
-
-    /* 10. Настраиваем контакты (Видео-фон) */
-    #contact {
-        min-height: 100vh;
-        padding: 60px 15px;
-    }
-    .bg-video {
-        opacity: 0.2; 
-    }
-    #contactForm {
-        padding: 20px;
-    }
-    .contact-content {
-        padding: 60px 10px;
-    }
-
-    /* 11. Настраиваем эпилог */
-    .epilogue { 
-        padding: 60px 15px; 
-    }
-    .epilogue-quote {
-        font-size: 1.1rem;
-    }
-
-    /* 12. Мобильное меню */
-    nav.active {
-        max-height: calc(100vh - 110px); /* Учитываем высоту новой шапки */
+        width: 100%; 
         top: 100%;
+        right: 0;
+    }
+
+    /* 6. Навигация на телефоне */
+    nav { 
+        display: none; 
+    }
+    nav.active {
+        display: flex; 
+        flex-direction: column; 
+        position: absolute; 
+        top: 100%; 
+        left: 0; 
+        width: 100%;
+        background: rgba(13, 13, 15, 0.98); 
+        padding: 20px; 
+        border-bottom: 2px solid var(--accent-red);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.9); 
+        z-index: 999;
+        max-height: calc(100vh - 100px); 
+        overflow-y: auto;
+        order: 3; /* Меню идет последним */
     }
     nav.active a {
         padding: 15px 0; 
-        font-size: 15px; 
+        font-size: 16px; 
+        border-bottom: 1px solid #2a2a31; 
+        width: 100%; 
         text-align: center;
     }
 
-    /* 13. Модальные окна на телефоне */
-    .modal-content {
-        padding: 20px;
-        width: 95%;
+    /* 7. Сетки в одну колонку */
+    .bestiary-grid, .arsenal, .powers-grid, .facts-grid { 
+        grid-template-columns: 1fr; 
     }
-    .modal-content img {
-        max-height: 250px;
+
+    /* 8. Отступы секций */
+    .section { 
+        padding: 60px 15px; 
     }
+
+    /* 9. Главный экран */
+    .hero { height: 85vh; }
+    .hero h1 { font-size: 3rem; }
+    .hero p { font-size: 0.9rem; padding: 0 15px; }
+
+    /* 10. Досье */
+    .about-top { flex-direction: column-reverse; gap: 20px; }
+    .about-image-box { flex: none; width: 100%; margin-top: 0; }
+    .character-img { max-width: 250px; }
+
+    /* 11. История */
+    .era-content { grid-template-columns: 1fr; }
+    .era-content img { height: 200px; }
+    .era-title { font-size: 1.5rem; }
+    .section-title { font-size: 2.2rem; }
+
+    /* 12. Контакты */
+    #contact { min-height: 100vh; padding: 60px 15px; }
+    .bg-video { opacity: 0.2; }
+    #contactForm { padding: 20px; }
+    .contact-content { padding: 60px 10px; }
+
+    /* 13. Эпилог */
+    .epilogue { padding: 60px 15px; }
+    .epilogue-quote { font-size: 1.1rem; }
+
+    /* 14. Модальные окна */
+    .modal-content { padding: 20px; width: 95%; }
+    .modal-content img { max-height: 250px; }
 }
 
 /* =========================================
