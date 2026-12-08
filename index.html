@@ -566,25 +566,37 @@
 <section id="contact" class="section contact">
     
     <!-- ВИДЕО ФОН -->
-<form id="contactForm" action="https://formspree.io/f/xnpvngnv" method="POST">
-    <div class="form-group">
-        <label>ИМЯ</label>
-        <input type="text" placeholder="Ваше имя" id="name" name="name" required>
-        <span class="error-msg" id="nameError"></span>
-    </div>
-    <div class="form-group">
-        <label>ЭЛЕКТРОННАЯ ПОЧТА (EMAIL)</label>
-        <input type="email" placeholder="Ваш email" id="email" name="email" required>
-        <span class="error-msg" id="emailError"></span>
-    </div>
-    <div class="form-group">
-        <label>СООБЩЕНИЕ</label>
-        <textarea rows="5" placeholder="Ваше сообщение..." id="message" name="message" required></textarea>
-        <span class="error-msg" id="messageError"></span>
-    </div>
-    <button type="submit" class="btn btn-primary" style="width: 100%;">ОТПРАВИТЬ</button>
-    <div id="formStatus"></div>
-</form>
+    <video autoplay loop muted playsinline class="bg-video">
+        <source src="img/bg-video.mp4" type="video/mp4">
+    </video>
+
+    <!-- Контент поверх видео -->
+    <div class="contact-content">
+        
+        <div class="section-header">
+            <h2 class="section-title">КОНТАКТ</h2>
+            <span class="section-subtitle">ЕСТЬ ЧТО СКАЗАТЬ? ОТПРАВЬ СВОЙ СИГНАЛ.</span>
+        </div>
+        
+        <form id="contactForm" action="https://formspree.io/f/xnpvngnv" method="POST">
+            <div class="form-group">
+                <label>ИМЯ</label>
+                <input type="text" placeholder="Ваше имя" id="name" name="name" required>
+                <span class="error-msg" id="nameError"></span>
+            </div>
+            <div class="form-group">
+                <label>ЭЛЕКТРОННАЯ ПОЧТА (EMAIL)</label>
+                <input type="email" placeholder="Ваш email" id="email" name="email" required>
+                <span class="error-msg" id="emailError"></span>
+            </div>
+            <div class="form-group">
+                <label>СООБЩЕНИЕ</label>
+                <textarea rows="5" placeholder="Ваше сообщение..." id="message" name="message" required></textarea>
+                <span class="error-msg" id="messageError"></span>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%;">ОТПРАВИТЬ</button>
+            <div id="formStatus"></div>
+        </form>
         
     </div>
 </section>
